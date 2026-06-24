@@ -1,0 +1,227 @@
+body {
+    margin: 0;
+    background: #151515;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 18px;
+}
+
+/* 실제 128x128 OLED 화면 */
+.oled {
+    width: 128px;
+    height: 128px;
+    background: #000;
+    border: 2px solid #333;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated;
+}
+
+.status-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 128px;
+    height: 14px;
+    font-size: 8px;
+    line-height: 14px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    border-bottom: 1px solid #222;
+}
+
+.album-art {
+    position: absolute;
+    left: 4px;
+    top: 18px;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 1px solid #444;
+    box-sizing: border-box;
+    background: #111;
+}
+
+.title {
+    position: absolute;
+    left: 64px;
+    top: 18px;
+    width: 60px;
+    height: 14px;
+    font-size: 9px;
+    line-height: 14px;
+    font-weight: bold;
+    overflow: hidden;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.artist {
+    position: absolute;
+    left: 64px;
+    top: 34px;
+    width: 60px;
+    height: 11px;
+    font-size: 8px;
+    line-height: 11px;
+    overflow: hidden;
+    color: #bbb;
+    white-space: nowrap;
+}
+
+.scroll-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.scroll-text.scrolling {
+    animation-name: text-scroll;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes text-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(var(--scroll-distance));
+    }
+}
+
+.time {
+    position: absolute;
+    left: 64px;
+    top: 52px;
+    width: 60px;
+    height: 10px;
+    font-size: 8px;
+    line-height: 10px;
+    color: #ccc;
+    white-space: nowrap;
+}
+
+.progress {
+    position: absolute;
+    left: 64px;
+    top: 68px;
+    width: 60px;
+    height: 6px;
+    border: 1px solid #555;
+    box-sizing: border-box;
+    background: #111;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #fff;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 360px;
+}
+
+button {
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+#player {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    left: -9999px;
+}
+
+.status-line {
+    font-size: 12px;
+    color: #aaa;
+    width: 360px;
+    text-align: center;
+    min-height: 18px;
+}
+
+/* 개발용 확대 화면 */
+.scale {
+    transform: scale(3);
+    transform-origin: center;
+    margin: 90px 0;
+}
+
+.volume-overlay {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    width: 120px;
+    height: 18px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.86);
+    border: 1px solid #444;
+    box-sizing: border-box;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 8px;
+}
+
+.volume-label {
+    width: 18px;
+    flex-shrink: 0;
+}
+
+.volume-bar {
+    flex: 1;
+    height: 6px;
+    border: 1px solid #555;
+    background: #111;
+    box-sizing: border-box;
+}
+
+.volume-bar-fill {
+    width: 50%;
+    height: 100%;
+    background: #fff;
+}
+
+.volume-number {
+    width: 18px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.hidden {
+    display: none;
+}

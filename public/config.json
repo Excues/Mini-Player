@@ -1,0 +1,10 @@
+{
+  "playlistId": "RDTMAK5uy_nilrsVWxrKskY0ZUpVZ3zpB0u4LwWTVJ4",
+  "defaultVolume": 50,
+  "shuffle": true,
+  "loop": true,
+  "ui": {
+    "wifiStatus": true,
+    "batteryLevel": 70
+  }
+}

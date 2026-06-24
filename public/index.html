@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Player</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scale">
+        <div class="oled">
+            <div class="status-bar">
+                <span id="modeText">YT ▶</span>
+                <span id="systemText">≋ ▰▰▱</span>
+            </div>
+
+            <img id="thumbnail" class="album-art" src="" alt="thumbnail">
+
+            <div class="title">
+                <span id="titleText" class="scroll-text">대기 중</span>
+            </div>
+
+            <div class="artist">
+                <span id="artistText" class="scroll-text">Loading...</span>
+            </div>
+
+            <div id="time" class="time">0:00/0:00</div>
+
+            <div class="progress">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div id="volumeOverlay" class="volume-overlay hidden">
+                <span class="volume-label">VOL</span>
+
+                <div class="volume-bar">
+                    <div id="volumeBarFill" class="volume-bar-fill"></div>
+                </div>
+
+                <span id="volumeNumber" class="volume-number">50</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevTrack()">Prev</button>
+        <button onclick="playPause()">Play / Pause</button>
+        <button onclick="nextTrack()">Next</button>
+        <button onclick="volumeDown()">Vol -</button>
+        <button onclick="volumeUp()">Vol +</button>
+    </div>
+
+    <div id="statusLine" class="status-line">Ready</div>
+
+    <div id="player"></div>
+
+    <script src="player.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+
+</html>
